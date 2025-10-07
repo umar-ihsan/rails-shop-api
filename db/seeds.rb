@@ -24,6 +24,14 @@ laptop = Product.find_or_create_by!(name: "MacBook Pro") do |p|
   p.category = electronics
 end
 
+phone = Product.find_or_create_by!(name: "Pixel 10") do |p|
+  p.price = 1999  # $1999.99 in cents
+  p.description = "Powerful phone for enthusiasts"
+  p.stock_quantity = 10
+  p.sku = "PHONE-001"
+  p.category = electronics
+end
+
 tshirt = Product.find_or_create_by!(name: "Cotton T-Shirt") do |p|
   p.price = 1999  # $19.99 in cents
   p.description = "Comfortable cotton t-shirt"
@@ -64,6 +72,26 @@ if existing_hat
 end
 
 # Create Product Variants
+
+if phone.persisted?
+
+  phone.product_variants.find_or_create_by!(name: "Storage", value: "128GB") do |v|
+    v.price_modifier = 0
+    v.stock_quantity = 15
+  end
+
+  phone.product_variants.find_or_create_by!(name: "Storage", value: "256GB") do |v|
+    v.price_modifier = 400
+    v.stock_quantity = 15
+  end
+
+  phone.product_variants.find_or_create_by!(name: "Storage", value: "512GB") do |v|
+    v.price_modifier = 800
+    v.stock_quantity = 15
+  end
+
+
+end
 if laptop.persisted?
   # Laptop variants for different configurations
   laptop.product_variants.find_or_create_by!(name: "Storage", value: "512GB") do |v|
